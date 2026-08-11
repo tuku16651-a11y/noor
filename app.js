@@ -1,12 +1,13 @@
 /* =============================================
-   SUSHI KATANA — APP.JS
+   BAKU NOOR — APP.JS
    ============================================= */
 
 'use strict';
 
 // ─── Constants ───────────────────────────────
 const WA_NUMBER = '994559406018';
-const PAGE_SCROLL_MAP = {};   // page -> scrollY before leaving
+const MENU_IMG = 'images/food-dish.jpg';
+const PAGE_SCROLL_MAP = {};
 let currentPage = 'home';
 let currentModalProduct = null;
 let currentVacancy = null;
@@ -15,213 +16,169 @@ let cart = [];
 // ─── DATA ─────────────────────────────────────
 
 const menuData = {
-  sets: [
+  breakfast: [
     {
-      id: 's1',
-      name: 'Set N1 — Super Təklif',
-      desc: '70 əd. müxtəlif suşi + 1L Coca-Cola pulsuz! Böyük yığıncaqlar üçün ideal seçim.',
-      price: 29,
-      weight: '70 əd. + 1L Cola',
-      img: 'images/set-n1.jpg',
-      badge: 'Super Təklif'
-    },
-    {
-      id: 's2',
-      name: 'Set N3',
-      desc: '30 əd. müxtəlif suşi — California, Philadelphia, Hot Crab, Hot Salmon, Baked, Maki daxildir.',
-      price: 19,
-      weight: '30 əd.',
-      img: 'images/set-n3.jpg',
+      id: 'b1',
+      name: '2 Nəfərlik Səhər Yeməyi Seti',
+      desc: 'Zeytun, kərə yağı, Nutella (şokolad yağı), qatılaşdırılmış süd, bal, Gəncə qaymağı, meyvəli kəsmik, süzmə, əncir mürəbbəsi, çiyələk cemi, çörək, limitisiz çay. Soyuq qəlyanaltılar: Pomidor, xiyar, yaşıllıq, acı bibər. Pendir çeşidləri: Motal pendir, Holland pendir, brinza pendir, saçaq pendir. İsti qəlyanaltılar: Kəsmikli roll, yumurtalı çörək, blini. Ət məhsulları: Servelat, doktorskaya, vetçina, sosiska. 2 növ isti yemək seçiminizə görə daxildir.',
+      price: 40,
+      weight: '2 nəfər',
+      img: MENU_IMG,
       badge: 'Populyar'
     },
     {
-      id: 's3',
-      name: 'Sushi Premium Set',
-      desc: 'Klassik Nigiri, Maki, California Roll — hər şey bir yerdə. Suşi sevənlər üçün ideal set.',
-      price: 29,
-      weight: '6 növ, hər birindən',
-      img: 'images/menu-hero.jpg',
-      badge: 'Klassik'
+      id: 'b2',
+      name: '4 Nəfərlik Səhər Yeməyi Seti',
+      desc: 'Zeytun, kərə yağı, Nutella (şokolad yağı), qatılaşdırılmış süd, bal, Gəncə qaymağı, meyvəli kəsmik, süzmə, əncir mürəbbəsi, çiyələk cemi, çörək, limitisiz çay. Soyuq qəlyanaltılar: Pomidor, xiyar, yaşıllıq, acı bibər. Pendir çeşidləri: Motal pendir, Holland pendir, brinza pendir, saçaq pendir. İsti qəlyanaltılar: Kəsmikli roll, yumurtalı çörək, blini. Ət məhsulları: Servelat, doktorskaya, vetçina, sosiska. 3 növ isti yemək seçiminizə görə daxildir.',
+      price: 60,
+      weight: '4 nəfər',
+      img: MENU_IMG,
+      badge: 'Ən Çox Seçilən'
     }
   ],
-  rolls: [
+  hot: [
     {
-      id: 'r1',
-      name: 'California Roll',
-      desc: 'Krab əti, avokado, salatalıq, tobiko kürüsü ilə hazırlanmış klassik uramaki roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r2',
-      name: 'Philadelphia Roll',
-      desc: 'Krem pendir, somon, avokado ilə hazırlanmış zəngin dadlı uramaki roll.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    },
-    {
-      id: 'r3',
-      name: 'Hot Crab Roll',
-      desc: 'İsti qızardılmış krab içlikli, xüsusi Katana sousu ilə servis edilən roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/set-n3.jpg'
-    },
-    {
-      id: 'r4',
-      name: 'Hot Salmon Roll',
-      desc: 'Qızardılmış somon içlikli, wasabi mayonezi ilə servis edilən isti roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r5',
-      name: 'Baked Roll',
-      desc: 'Fırında bişirilmiş, kremli pendir sousu ilə örtülmüş xüsusi Katana rollları.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    },
-    {
-      id: 'r6',
-      name: 'Spicy Tuna Roll',
-      desc: 'Ədviyyatlı ton balığı, xiyar, sriracha mayonezi ilə hazırlanmış qızğın roll.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/set-n3.jpg'
-    },
-    {
-      id: 'r7',
-      name: 'Dragon Roll',
-      desc: 'Karides tempura, avokado, unagi sousu ilə hazırlanmış vizual cəhətdən möhtəşəm roll.',
-      price: 11,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r8',
-      name: 'Rainbow Roll',
-      desc: 'Krab, avokado California rollu üzərinə somon, ton balığı, karides diləmləri ilə.',
-      price: 12,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    }
-  ],
-  nigiri: [
-    {
-      id: 'n1',
-      name: 'Somon Nigiri',
-      desc: 'Təzə Atlantik somonundan hazırlanmış, əl ilə yoğurulmuş pirinc üzərində nigiri.',
+      id: 'h1',
+      name: 'Kükü',
+      desc: 'Ənənəvi Azərbaycan kükü — otlar və yumurta ilə hazırlanmış dadlı isti yemək.',
       price: 5,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
+      weight: '1 pors.',
+      img: MENU_IMG
     },
     {
-      id: 'n2',
-      name: 'Ton Balığı Nigiri',
-      desc: 'Premium Bluefin ton balığından hazırlanmış, xüsusi mari sousu ilə servis.',
+      id: 'h2',
+      name: 'Göz Yumurta',
+      desc: 'Klassik qızardılmış yumurta — sadə, dadlı, sürətli hazırlanan isti qəlyanaltı.',
+      price: 5,
+      weight: '1 pors.',
+      img: MENU_IMG
+    },
+    {
+      id: 'h3',
+      name: 'Pendirli Omlet',
+      desc: 'Zəngin pendir dolğunluğu ilə hazırlanmış dadlı omlet.',
       price: 6,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
+      weight: '1 pors.',
+      img: MENU_IMG
     },
     {
-      id: 'n3',
-      name: 'Karides Nigiri',
-      desc: 'Bişirilmiş böyük karides, pirinc üzərində incə nori ilə bağlanmış nigiri.',
+      id: 'h4',
+      name: 'Sadə Omlet',
+      desc: 'Klassik yumurta omleti — yüngül və sərfəli seçim.',
       price: 5,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
+      weight: '1 pors.',
+      img: MENU_IMG
     },
     {
-      id: 'n4',
-      name: 'Unagi Nigiri',
-      desc: 'Şirin-şor teriyaki sousu ilə şüyüdlənmiş tərəvəz balığı (unagi) nigiris.',
-      price: 7,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
-    }
-  ],
-  maki: [
+      id: 'h5',
+      name: 'Pomidor-Yumurta',
+      desc: 'Təzə pomidor ilə qızardılmış yumurta — həm dadlı həm də sağlam seçim.',
+      price: 6,
+      weight: '1 pors.',
+      img: MENU_IMG
+    },
     {
-      id: 'm1',
-      name: 'Maki Salmon',
-      desc: 'Təzə somon və nori dərinliyindən hazırlanmış sadə, lakin dadlı klassik maki rollları.',
+      id: 'h6',
+      name: 'Sucuklu Yumurta',
+      desc: 'Sucuk ilə qızardılmış yumurta — ədviyyatlı və doyurucu isti qəlyanaltı.',
+      price: 6,
+      weight: '1 pors.',
+      img: MENU_IMG
+    },
+    {
+      id: 'h7',
+      name: 'Sosisli Omlet',
+      desc: 'Sosisli omlet — doyurucu və dadlı səhər yeməyi seçimi.',
       price: 5,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
+      weight: '1 pors.',
+      img: MENU_IMG
     },
     {
-      id: 'm2',
-      name: 'Maki Ton Balığı',
-      desc: 'Premium ton balığı ilə hazırlanmış ənənəvi Yapon maki rollları.',
-      price: 5,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'm3',
-      name: 'Maki Xiyar',
-      desc: 'Kappa maki — vegeterian seçimi, təzə xiyar ilə hazırlanmış yüngül maki rollları.',
-      price: 4,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'm4',
-      name: 'Maki Avokado',
-      desc: 'Kremli avokado ilə hazırlanmış bitki əsaslı yüngül maki rollları.',
-      price: 4,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    }
-  ],
-  drinks: [
-    {
-      id: 'd1',
-      name: 'Coca-Cola',
-      desc: 'Klassik Coca-Cola — suşi ilə mükəmməl cütlük.',
-      price: 2,
-      weight: '0.33L',
-      img: 'images/set-n1.jpg'
-    },
-    {
-      id: 'd2',
-      name: 'Coca-Cola 1L',
-      desc: 'Böyük Coca-Cola, setlər üçün ideal seçim.',
-      price: 4,
-      weight: '1L',
-      img: 'images/set-n1.jpg'
-    },
-    {
-      id: 'd3',
-      name: 'Yaşıl Çay',
-      desc: 'Ənənəvi Yapon yaşıl çayı — suşi ilə klassik kombinasiya.',
+      id: 'h8',
+      name: 'Qaynadılmış Yumurta',
+      desc: 'Qaynadılmış yumurta — 2 ədəd, sağlam və yüngül seçim.',
       price: 3,
-      weight: '400ml',
-      img: 'images/menu-hero.jpg'
+      weight: '2 əd.',
+      img: MENU_IMG
     },
     {
-      id: 'd4',
-      name: 'Miso Şorba',
-      desc: 'Ənənəvi Yapon miso şorbasıı, tofu və dəniz yosunu ilə.',
+      id: 'h9',
+      name: 'Qızardılmış Sosis',
+      desc: 'Qızardılmış sosis — 2 ədəd, dadlı ət məhsulu.',
       price: 4,
-      weight: '350ml',
-      img: 'images/menu-hero.jpg'
+      weight: '2 əd.',
+      img: MENU_IMG
+    }
+  ],
+  extras: [
+    {
+      id: 'e1',
+      name: 'Sırnıki',
+      desc: 'Gilemeyvə cemi, dondurma, qoz tozu ilə servis edilən ənənəvi süd məhsulu pancake.',
+      price: 11,
+      weight: '1 pors.',
+      img: MENU_IMG,
+      badge: 'Xüsusi'
+    },
+    {
+      id: 'e2',
+      name: 'Ballı Blinçik',
+      desc: 'Bal, banan, kokos tozu, fındıq ilə hazırlanmış nazik xəmirdən blinçik.',
+      price: 5,
+      weight: '1 pors.',
+      img: MENU_IMG
+    },
+    {
+      id: 'e3',
+      name: 'Meyvəli Pankek',
+      desc: 'Pankek, banan, kivi, portağal, Nutella şokolad yağı ilə servis edilən şirin pankek.',
+      price: 10,
+      weight: '1 pors.',
+      img: MENU_IMG
+    },
+    {
+      id: 'e4',
+      name: 'Manna Sıyığı',
+      desc: 'Klassik manna sıyığı — yüngül və qidalı səhər yeməyi.',
+      price: 6,
+      weight: '1 pors.',
+      img: MENU_IMG
+    },
+    {
+      id: 'e5',
+      name: 'Südlü Sıyıq',
+      desc: 'Südlü sıyıq — isti, qidalı və doyurucu sağlam qida.',
+      price: 6,
+      weight: '1 pors.',
+      img: MENU_IMG
+    },
+    {
+      id: 'e6',
+      name: 'Pendirli Tost',
+      desc: 'İçi pendir dolu isti tost — çəhrayı, xırtıldayan, dadlı seçim.',
+      price: 8,
+      weight: '1 pors.',
+      img: MENU_IMG
+    },
+    {
+      id: 'e7',
+      name: 'Sucuklu Tost',
+      desc: 'Sucuk dolu isti tost — ədviyyatlı, doyurucu və sürətli hazırlanan tost.',
+      price: 10,
+      weight: '1 pors.',
+      img: MENU_IMG
     }
   ]
 };
 
 const faqData = [
   {
-    q: 'Çatdırılma müddəti nə qədərdir?',
-    a: 'Bakı daxilindəki sifarişlər üçün ortalama çatdırılma müddəti 30-60 dəqiqədir. Sifariş verildikdən sonra kuryerimiz sizinlə əlaqə saxlayır.'
+    q: 'Rezervasiya üçün necə müraciət edim?',
+    a: 'Saytımızdakı Rezervasiya bölməsindən formu dolduraraq WhatsApp vasitəsilə göndərə bilərsiniz. Komandamız ən qısa zamanda sizinlə əlaqə saxlayacaq.'
   },
   {
-    q: 'Minimum sifariş məbləği nədir?',
-    a: 'Minimum sifariş məbləği 10 AZN-dir. Çatdırılma xidmətimiz pulsuzdur (müəyyən rayonlar üçün şərtlər tətbiq oluna bilər).'
+    q: 'Səhər yeməyi setlərinin içinə nə daxildir?',
+    a: '2 Nəfərlik Set (40 AZN): Zeytun, kərə yağı, Nutella, bal, Gəncə qaymağı, meyvəli kəsmik, süzmə, əncir mürəbbəsi, çiyələk cemi, pendirlər, ət məhsulları, limitisiz çay + 2 növ isti yemək. 4 Nəfərlik Set (60 AZN): Eyni içindəkilər + 3 növ isti yemək.'
   },
   {
     q: 'Rezervasiya üçün depozit tələb olunurmu?',
@@ -237,40 +194,40 @@ const faqData = [
   },
   {
     q: 'Korporativ sifarişlər mümkündürmü?',
-    a: 'Bəli! Şirkətlər, tədbirlər və böyük qruplar üçün xüsusi korporativ menyu və endirim proqramlarımız mövcuddur. WhatsApp vasitəsilə bizimlə əlaqə saxlayın.'
-  },
-  {
-    q: 'Qablaşdırma necədir? Eco-friendlydir?',
-    a: 'Biz ekoloji cəhətdən təmiz, geri dönüşümlü qablaşdırma materiallarından istifadə edirik. Soyuducu paketlər suşini çatdırılma zamanı ən təzə vəziyyətdə saxlayır.'
+    a: 'Bəli! Şirkətlər, tədbirlər və böyük qruplar üçün xüsusi menyu və endirim proqramlarımız mövcuddur. WhatsApp vasitəsilə bizimlə əlaqə saxlayın.'
   },
   {
     q: 'Restoranın iş saatları necədir?',
-    a: 'B.E – Cümə: 10:00–23:00 | Şənbə: 10:00–24:00 | Bazar: 11:00–23:00. Çatdırılma xidməti restoran iş saatları daxilindədir.'
+    a: 'B.E – Cümə: 08:00–22:00 | Şənbə: 08:00–23:00 | Bazar: 09:00–22:00. Səhər yeməyi xidməti: 08:00–13:00.'
+  },
+  {
+    q: 'Instagram-da izləyə bilərəmmi?',
+    a: 'Bəli! Bizi Instagram-da @baku.noor hesabından izləyə bilərsiniz. Yeni menyular, xüsusi təkliflər və endirimlər haqqında ilk xəbər alanlar arasında olun.'
   }
 ];
 
 const vacanciesData = [
   {
     id: 'v1',
-    icon: '🍱',
-    title: 'Suşi Ustad (Itamae)',
+    icon: '🍳',
+    title: 'Aşpaz',
     type: 'Tam Ştat',
-    salary: '800 – 1200 AZN',
+    salary: '700 – 1100 AZN',
     schedule: 'Dəyişən növbə (2/2)',
-    requirements: 'Ən az 1 il suşi hazırlama təcrübəsi, gigiyena sertifikatı',
-    desc: 'Katana mütbəxinə peşəkar suşi ustad axtarırıq. Kreativlik, dəqiqlik və komanda ruhu vacibdir.',
-    duties: 'Menyu maddələrinin hazırlanması, freshness nəzarəti, müştəri sifarişlərinin icrasını'
+    requirements: 'Ən az 1 il aşpazlıq təcrübəsi, gigiyena sertifikatı',
+    desc: 'Baku Noor mütbəxinə peşəkar aşpaz axtarırıq. Kreativlik, dəqiqlik və komanda ruhu vacibdir.',
+    duties: 'Menyu maddələrinin hazırlanması, freshness nəzarəti, müştəri sifarişlərinin icrası'
   },
   {
     id: 'v2',
-    icon: '🛵',
-    title: 'Kuryer',
-    type: 'Yarım / Tam Ştat',
+    icon: '☕',
+    title: 'Ofisiant',
+    type: 'Tam / Yarım Ştat',
     salary: '500 – 800 AZN + bonus',
     schedule: 'Çevik qrafik',
-    requirements: 'Sürücülük vəsiqəsi (B kateqoriyası), Bakı ərazisinə bələdlik',
-    desc: 'Sürətli, etibarlı kuryer işə qəbul edirik. Öz nəqliyyatı olan üçün əlavə bonus nəzərdə tutulur.',
-    duties: 'Sifarişlərin vaxtında çatdırılması, müştəri ilə ünsiyyət'
+    requirements: 'Ünsiyyət bacarığı, Azərbaycan dili, gülərüz xarakter',
+    desc: 'Müştərilərə isti xidmət göstərəcək, mehriban ofisiant axtarırıq.',
+    duties: 'Sifarişlərin qəbulu və çatdırılması, masaların nizamlanması, müştəri ilə ünsiyyət'
   },
   {
     id: 'v3',
@@ -280,7 +237,7 @@ const vacanciesData = [
     salary: '600 – 900 AZN',
     schedule: 'Dəyişən növbə',
     requirements: 'Kompüter savadlılığı, ünsiyyət bacarığı, 18+ yaş',
-    desc: 'Müştəri xidmətləri üzrə kassir/operator axtarırıq. Qulaqardına vurmamaq, gülərüz olmaq vacibdir.',
+    desc: 'Müştəri xidmətləri üzrə kassir/operator axtarırıq. Gülərüz olmaq vacibdir.',
     duties: 'Sifarişlərin qəbulu, ödəniş əməliyyatları, müştəri məmnuniyyəti'
   },
   {
@@ -289,7 +246,7 @@ const vacanciesData = [
     title: 'Sanitar Texnik',
     type: 'Tam Ştat',
     salary: '500 – 650 AZN',
-    schedule: 'Günlük, 09:00–18:00',
+    schedule: 'Günlük, 08:00–18:00',
     requirements: 'Gigiyena standartları bilikləri, fiziki hazırlıq',
     desc: 'Mətbəx və restoran sahəsinin gigiyena standartlarına uyğun saxlanılması üçün işçi axtarırıq.',
     duties: 'Restoran sahəsinin təmizliyi, sanitariya standartlarına riayət'
@@ -301,7 +258,6 @@ const vacanciesData = [
 function showPage(pageId) {
   const oldPage = document.getElementById('page-' + currentPage);
   if (oldPage) {
-    // Save scroll position of current page
     PAGE_SCROLL_MAP[currentPage] = window.scrollY;
     oldPage.classList.remove('active');
   }
@@ -312,18 +268,15 @@ function showPage(pageId) {
   if (!newPage) return;
   newPage.classList.add('active');
 
-  // Update nav active state
   document.querySelectorAll('.nav-link').forEach(link => {
     link.classList.toggle('active', link.dataset.page === pageId);
   });
 
-  // Restore scroll position for the new page
   const savedScroll = PAGE_SCROLL_MAP[pageId] || 0;
   window.scrollTo({ top: savedScroll, behavior: 'instant' });
 }
 
 function goBack() {
-  // Save current scroll
   PAGE_SCROLL_MAP[currentPage] = window.scrollY;
   showPage('home');
 }
@@ -408,7 +361,6 @@ function renderCart() {
   emptyEl.style.display = isEmpty ? 'flex' : 'none';
   footerEl.style.display = isEmpty ? 'none' : 'block';
 
-  // Remove old items (not the empty notice)
   const existingItems = itemsEl.querySelectorAll('.cart-item');
   existingItems.forEach(el => el.remove());
 
@@ -416,7 +368,7 @@ function renderCart() {
     const div = document.createElement('div');
     div.className = 'cart-item';
     div.innerHTML = `
-      <img class="cart-item-img" src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/menu-hero.jpg'" />
+      <img class="cart-item-img" src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/food-dish.jpg'" />
       <div class="cart-item-info">
         <div class="cart-item-name">${escHtml(item.name)}</div>
         <div class="cart-item-price">${item.price * item.qty} AZN</div>
@@ -434,7 +386,7 @@ function renderCart() {
 function bumpCartCount() {
   const el = document.getElementById('cartCount');
   el.classList.remove('bump');
-  void el.offsetWidth; // reflow
+  void el.offsetWidth;
   el.classList.add('bump');
   setTimeout(() => el.classList.remove('bump'), 300);
 }
@@ -442,7 +394,7 @@ function bumpCartCount() {
 function sendOrder() {
   if (cart.length === 0) return;
 
-  let msg = '🍱 *YENİ SİFARİŞ — Sushi Katana*\n\n';
+  let msg = '🍽️ *YENİ SİFARİŞ — Baku Noor*\n\n';
   msg += '━━━━━━━━━━━━━━━━━━━━\n';
   cart.forEach((item, idx) => {
     msg += `${idx + 1}. ${item.name}\n   ${item.qty} × ${item.price} AZN = ${item.qty * item.price} AZN\n`;
@@ -450,7 +402,7 @@ function sendOrder() {
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
   msg += '━━━━━━━━━━━━━━━━━━━━\n';
   msg += `💰 *CƏMİ: ${total} AZN*\n\n`;
-  msg += '📍 Çatdırılma ünvanınızı yazın.';
+  msg += '📍 Rezervasiya zamanı ünvanınızı bildirin.';
 
   const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank', 'noopener,noreferrer');
@@ -477,7 +429,7 @@ function renderMenuGrids() {
       card.innerHTML = `
         <div class="menu-card-img">
           ${badgeHtml}
-          <img src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/menu-hero.jpg'" />
+          <img src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/food-dish.jpg'" />
         </div>
         <div class="menu-card-body">
           <div class="menu-card-name">${escHtml(item.name)}</div>
@@ -532,7 +484,7 @@ function closeProductModalBtn() {
 
 function renderFaq() {
   const list = document.getElementById('faqList');
-  faqData.forEach((item, i) => {
+  faqData.forEach((item) => {
     const el = document.createElement('div');
     el.className = 'faq-item';
     el.innerHTML = `
@@ -551,7 +503,6 @@ function renderFaq() {
 function toggleFaq(btn) {
   const item = btn.closest('.faq-item');
   const isOpen = item.classList.contains('open');
-  // Close all
   document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
   if (!isOpen) item.classList.add('open');
 }
@@ -611,7 +562,7 @@ function closeVacancyModalBtn() {
 
 function applyVacancy() {
   if (!currentVacancy) return;
-  const msg = `👋 *Vakansiyaya Müraciət — Sushi Katana*\n\n🔹 *Vəzifə:* ${currentVacancy.title}\n🔹 *İş rejimi:* ${currentVacancy.type}\n\nSalam! Bu vakansiya ilə maraqlanıram. Əlaqə saxlamaq istəyirəm.`;
+  const msg = `👋 *Vakansiyaya Müraciət — Baku Noor*\n\n🔹 *Vəzifə:* ${currentVacancy.title}\n🔹 *İş rejimi:* ${currentVacancy.type}\n\nSalam! Bu vakansiya ilə maraqlanıram. Əlaqə saxlamaq istəyirəm.`;
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 }
 
@@ -619,12 +570,12 @@ function applyVacancy() {
 
 function submitReservation(e) {
   e.preventDefault();
-  const name    = document.getElementById('resName').value.trim();
-  const phone   = document.getElementById('resPhone').value.trim();
-  const date    = document.getElementById('resDate').value;
-  const time    = document.getElementById('resTime').value;
-  const guests  = document.getElementById('resGuests').value;
-  const note    = document.getElementById('resNote').value.trim();
+  const name   = document.getElementById('resName').value.trim();
+  const phone  = document.getElementById('resPhone').value.trim();
+  const date   = document.getElementById('resDate').value;
+  const time   = document.getElementById('resTime').value;
+  const guests = document.getElementById('resGuests').value;
+  const note   = document.getElementById('resNote').value.trim();
 
   if (!name || !phone || !date || !time || !guests) {
     showToast('Zəhmət olmasa bütün məcburi xanaları doldurun!');
@@ -632,7 +583,7 @@ function submitReservation(e) {
   }
 
   const formattedDate = formatDate(date);
-  let msg = `📅 *REZERVASIYA — Sushi Katana*\n\n`;
+  let msg = `📅 *REZERVASIYA — Baku Noor*\n\n`;
   msg += `━━━━━━━━━━━━━━━━━━━━\n`;
   msg += `👤 *Ad, Soyad:* ${name}\n`;
   msg += `📞 *Telefon:* ${phone}\n`;
@@ -719,7 +670,6 @@ document.addEventListener('DOMContentLoaded', function() {
   renderVacancies();
   renderCart();
 
-  // Set min date for reservation to today
   const today = new Date().toISOString().split('T')[0];
   const resDate = document.getElementById('resDate');
   if (resDate) resDate.min = today;
